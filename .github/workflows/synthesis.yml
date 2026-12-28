@@ -1,0 +1,29 @@
+
+name: AquaGuard RTL Synthesis
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  synthesis:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Yosys
+        uses: YosysHQ/setup-oss-cad-suite@v4
+
+      - name: Run synthesis
+        run: |
+          mkdir -p synthesis
+          yosys -p "read_verilog rtl/aquaguard_controller.v; hierarchy -check -top aquaguard_controller; proc; opt; check; stat; write_verilog -noattr synthesis/aquaguard_netlist.v" | tee synthesis/yosys_report.txt
+
+      - name: Upload synthesis reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: AquaGuard-Synthesis-Reports
+          path: synthesis/
