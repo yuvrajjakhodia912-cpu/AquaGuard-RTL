@@ -1,0 +1,10 @@
+
+# Generated simulation executables
+*.vvp
+
+# Temporary files
+*.tmp
+*.bak
+
+# Editor settings
+.vscode/
